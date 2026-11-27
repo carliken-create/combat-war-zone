@@ -4,154 +4,164 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Combat Arena</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+background:#080808;color:white;font-family:Arial,sans-serif;
+min-height:100vh;
 }
-
-body {
-  background: #090909;
-  color: white;
-  min-height: 100vh;
+header{
+height:65px;background:#111;border-bottom:2px solid #e50914;
+display:flex;align-items:center;justify-content:space-between;
+padding:0 20px;
 }
-
-header {
-  background: #151515;
-  padding: 20px;
-  border-bottom: 2px solid #e50914;
-  text-align: center;
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:#e50914}
+.profile{font-size:12px;color:#bbb}
+main{padding:18px}
+.welcome{margin-bottom:15px}
+.welcome h2{font-size:22px}
+.welcome p{color:#888;font-size:13px;margin-top:5px}
+.section-title{
+font-size:16px;font-weight:bold;margin:18px 0 12px;
+border-left:3px solid #e50914;padding-left:10px;
 }
-
-.logo {
-  font-size: 26px;
-  font-weight: bold;
+.games{
+display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
 }
-
-.logo span {
-  color: #e50914;
+.game{
+min-height:115px;border:1px solid #333;border-radius:12px;
+background:linear-gradient(145deg,#242424,#101010);
+padding:16px;display:flex;flex-direction:column;
+justify-content:flex-end;position:relative;overflow:hidden;
 }
-
-.container {
-  max-width: 450px;
-  margin: 40px auto;
-  padding: 20px;
+.game:before{
+content:"";position:absolute;top:0;right:0;width:55px;height:55px;
+background:#e50914;opacity:.12;border-radius:0 0 0 55px;
 }
-
-.card {
-  background: #171717;
-  border: 1px solid #333;
-  border-radius: 12px;
-  padding: 25px;
+.game h3{font-size:15px}
+.game p{font-size:11px;color:#999;margin-top:6px}
+.original{border:1px solid #e50914}
+button{
+background:#e50914;color:white;border:0;padding:12px;
+border-radius:7px;font-weight:bold;margin-top:12px;
 }
-
-h2 {
-  text-align: center;
-  margin-bottom: 20px;
+.feature-grid{
+display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
 }
-
-input {
-  width: 100%;
-  padding: 14px;
-  margin: 10px 0;
-  border-radius: 8px;
-  border: 1px solid #444;
-  background: #222;
-  color: white;
+.feature{
+background:#171717;border:1px solid #333;border-radius:10px;
+padding:16px 10px;text-align:center;
 }
-
-button {
-  width: 100%;
-  padding: 14px;
-  background: #e50914;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  margin-top: 12px;
-  font-weight: bold;
-  cursor: pointer;
+.feature h3{font-size:13px}
+.feature p{font-size:11px;color:#999;margin-top:5px}
+.bottom{
+text-align:center;color:#555;font-size:11px;
+padding:25px 10px;
 }
-
-button:hover {
-  background: #b80710;
-}
-
-.switch {
-  text-align: center;
-  margin-top: 18px;
-  color: #aaa;
-}
-
-.switch span {
-  color: #e50914;
-  cursor: pointer;
-}
-
-.hidden {
-  display: none;
-}
-
-.message {
-  text-align: center;
-  margin-top: 15px;
-  color: #ff5555;
-}
-
-.dashboard {
-  text-align: center;
-}
-
-.game {
-  background: #222;
-  padding: 18px;
-  margin: 12px 0;
-  border-radius: 10px;
-  border: 1px solid #333;
-}
-
-.online {
-  color: #00ff88;
-  margin: 15px 0;
-}
-
-.offline {
-  color: #ff5555;
-  margin: 15px 0;
+@media(min-width:700px){
+.games{grid-template-columns:repeat(4,1fr)}
+main{max-width:1100px;margin:auto}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">COMBAT <span>ARENA</span></div>
+<div class="logo">COMBAT <span>ARENA</span></div>
+<div class="profile">PLAYER ZONE</div>
 </header>
 
-<div class="container">
+<main>
 
-<div class="card" id="loginBox">
-
-<h2>PLAYER LOGIN</h2>
-
-<input id="loginEmail" type="email" placeholder="Email address">
-<input id="loginPassword" type="password" placeholder="Password">
-
-<button onclick="login()">LOGIN</button>
-
-<div class="switch">
-Don't have an account?
-<span onclick="showSignup()">Sign Up</span>
+<div class="welcome">
+<h2>WELCOME TO THE ARENA</h2>
+<p>Your gaming world. Your battlefield.</p>
 </div>
 
-<p class="message" id="loginMessage"></p>
+<div class="section-title">GAME LIBRARY</div>
+
+<div class="games">
+
+<div class="game">
+<h3>CALL OF DUTY MOBILE</h3>
+<p>Mobile combat experience</p>
+<button onclick="openGame('Call of Duty Mobile')">ENTER</button>
+</div>
+
+<div class="game">
+<h3>BLOOD STRIKE</h3>
+<p>Battle your way to victory</p>
+<button onclick="openGame('Blood Strike')">ENTER</button>
+</div>
+
+<div class="game">
+<h3>FREE FIRE</h3>
+<p>Survival and action</p>
+<button onclick="openGame('Free Fire')">ENTER</button>
+</div>
+
+<div class="game">
+<h3>PUBG MOBILE</h3>
+<p>Battle royale zone</p>
+<button onclick="openGame('PUBG Mobile')">ENTER</button>
+</div>
+
+<div class="game original">
+<h3>COMBAT ARENA ORIGINAL</h3>
+<p>Our own game — coming soon</p>
+<button onclick="openGame('Combat Arena Original')">EXPLORE</button>
+</div>
 
 </div>
 
-<div class="card hidden" id="signupBox">
+<div class="section-title">ARENA FEATURES</div>
 
-<h2>CREATE ACCOUNT</h2>
+<div class="feature-grid">
 
-<input id="username" type="text" placeholder="Player username">
+<div class="feature">
+<h3>TOURNAMENTS</h3>
+<p>Competitive events</p>
+</div>
+
+<div class="feature">
+<h3>LEADERBOARD</h3>
+<p>Player rankings</p>
+</div>
+
+<div class="feature">
+<h3>ARMORY</h3>
+<p>Explore cosmetics</p>
+</div>
+
+<div class="feature">
+<h3>MY PROFILE</h3>
+<p>Player identity</p>
+</div>
+
+<div class="feature">
+<h3>SETTINGS</h3>
+<p>App preferences</p>
+</div>
+
+<div class="feature">
+<h3>NEWS</h3>
+<p>Arena updates</p>
+</div>
+
+</div>
+
+<div class="bottom">
+COMBAT ARENA • BUILT FOR GAMERS
+</div>
+
+</main>
+
+<script>
+function openGame(name){
+alert(name+" is not connected yet. Coming soon!");
+}
+</script>
+
+</body>
+                       </html>
