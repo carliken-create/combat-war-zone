@@ -7,117 +7,119 @@
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
 }
 
 body {
-    background: #090909;
-    color: white;
+  background: #090909;
+  color: white;
+  min-height: 100vh;
 }
 
 header {
-    background: #151515;
-    padding: 22px 16px;
-    border-bottom: 2px solid #e50914;
+  background: #151515;
+  padding: 20px;
+  border-bottom: 2px solid #e50914;
+  text-align: center;
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: 900;
+  font-size: 26px;
+  font-weight: bold;
 }
 
 .logo span {
-    color: #e50914;
-}
-
-header p {
-    color: #aaa;
-    font-size: 12px;
-    margin-top: 6px;
+  color: #e50914;
 }
 
 .container {
-    padding: 18px;
+  max-width: 450px;
+  margin: 40px auto;
+  padding: 20px;
 }
 
-.welcome {
-    background: linear-gradient(120deg,#350000,#151515);
-    padding: 25px 18px;
-    border-radius: 12px;
-    margin-bottom: 25px;
+.card {
+  background: #171717;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 25px;
 }
 
-.welcome h2 {
-    font-size: 23px;
-    margin-bottom: 10px;
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
 }
 
-.welcome p {
-    color: #ccc;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.section-title {
-    margin: 22px 0 14px;
-    font-size: 19px;
-}
-
-.games {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.game {
-    background: #191919;
-    border: 1px solid #333;
-    border-radius: 10px;
-    padding: 17px 10px;
-    text-align: center;
-}
-
-.game .icon {
-    font-size: 35px;
-    margin-bottom: 10px;
-}
-
-.game h3 {
-    font-size: 14px;
-    margin-bottom: 12px;
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #222;
+  color: white;
 }
 
 button {
-    background: #e50914;
-    border: none;
-    color: white;
-    padding: 10px 14px;
-    border-radius: 6px;
-    font-weight: bold;
-    width: 100%;
+  width: 100%;
+  padding: 14px;
+  background: #e50914;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  margin-top: 12px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-.menu {
-    background: #191919;
-    padding: 18px;
-    border-radius: 10px;
-    margin-top: 12px;
+button:hover {
+  background: #b80710;
 }
 
-.menu p {
-    color: #bbb;
-    font-size: 13px;
-    margin-top: 7px;
+.switch {
+  text-align: center;
+  margin-top: 18px;
+  color: #aaa;
 }
 
-footer {
-    text-align: center;
-    color: #777;
-    padding: 25px 10px;
-    font-size: 12px;
+.switch span {
+  color: #e50914;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+.message {
+  text-align: center;
+  margin-top: 15px;
+  color: #ff5555;
+}
+
+.dashboard {
+  text-align: center;
+}
+
+.game {
+  background: #222;
+  padding: 18px;
+  margin: 12px 0;
+  border-radius: 10px;
+  border: 1px solid #333;
+}
+
+.online {
+  color: #00ff88;
+  margin: 15px 0;
+}
+
+.offline {
+  color: #ff5555;
+  margin: 15px 0;
 }
 </style>
 </head>
@@ -125,76 +127,31 @@ footer {
 <body>
 
 <header>
-    <div class="logo">COMBAT <span>ARENA</span></div>
-    <p>THE ULTIMATE GAMING DESTINATION</p>
+  <div class="logo">COMBAT <span>ARENA</span></div>
 </header>
 
 <div class="container">
 
-    <div class="welcome">
-        <h2>WELCOME, WARRIOR!</h2>
-        <p>Your battlefield awaits. Find your team, enter tournaments and become a legend.</p>
-    </div>
+<div class="card" id="loginBox">
 
-    <h2 class="section-title">🎮 GAME CENTRE</h2>
+<h2>PLAYER LOGIN</h2>
 
-    <div class="games">
+<input id="loginEmail" type="email" placeholder="Email address">
+<input id="loginPassword" type="password" placeholder="Password">
 
-        <div class="game">
-            <div class="icon">🔫</div>
-            <h3>CALL OF DUTY</h3>
-            <button onclick="comingSoon()">EXPLORE</button>
-        </div>
+<button onclick="login()">LOGIN</button>
 
-        <div class="game">
-            <div class="icon">💀</div>
-            <h3>BLOOD STRIKE</h3>
-            <button onclick="comingSoon()">EXPLORE</button>
-        </div>
+<div class="switch">
+Don't have an account?
+<span onclick="showSignup()">Sign Up</span>
+</div>
 
-        <div class="game">
-            <div class="icon">🔥</div>
-            <h3>FREE FIRE</h3>
-            <button onclick="comingSoon()">EXPLORE</button>
-        </div>
-
-        <div class="game">
-            <div class="icon">🪖</div>
-            <h3>PUBG MOBILE</h3>
-            <button onclick="comingSoon()">EXPLORE</button>
-        </div>
-
-    </div>
-
-    <h2 class="section-title">🏆 COMPETITION</h2>
-
-    <div class="menu">
-        <h3>TOURNAMENTS</h3>
-        <p>Enter competitions and fight for victory.</p>
-    </div>
-
-    <div class="menu">
-        <h3>LEADERBOARD</h3>
-        <p>Discover the best players in Combat Arena.</p>
-    </div>
-
-    <div class="menu">
-        <h3>MY PROFILE</h3>
-        <p>Your gaming identity starts here.</p>
-    </div>
+<p class="message" id="loginMessage"></p>
 
 </div>
 
-<footer>
-    COMBAT ARENA © 2026<br>
-    BUILT FOR THE WARRIORS.
-</footer>
+<div class="card hidden" id="signupBox">
 
-<script>
-function comingSoon() {
-    alert("Welcome to Combat Arena! This feature is coming soon.");
-}
-</script>
+<h2>CREATE ACCOUNT</h2>
 
-</body>
-</html>
+<input id="username" type="text" placeholder="Player username">
