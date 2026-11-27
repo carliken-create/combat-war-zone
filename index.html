@@ -2,167 +2,151 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
 <title>Combat Arena</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-background:#080808;color:white;font-family:Arial,sans-serif;
-min-height:100vh;
+ background:#080808;color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;overflow:hidden;
 }
-header{
-height:65px;background:#111;border-bottom:2px solid #e50914;
-display:flex;align-items:center;justify-content:space-between;
-padding:0 20px;
+.screen{
+ min-height:100vh;position:relative;
+ display:flex;align-items:center;
+ background:
+ radial-gradient(ellipse at 65% 65%,#55120e 0%,transparent 42%),
+ linear-gradient(110deg,#080808 15%,#171010 55%,#090909);
+ overflow:hidden;
 }
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
-.logo span{color:#e50914}
-.profile{font-size:12px;color:#bbb}
-main{padding:18px}
-.welcome{margin-bottom:15px}
-.welcome h2{font-size:22px}
-.welcome p{color:#888;font-size:13px;margin-top:5px}
-.section-title{
-font-size:16px;font-weight:bold;margin:18px 0 12px;
-border-left:3px solid #e50914;padding-left:10px;
+.screen:before{
+ content:"";position:absolute;
+ right:8%;bottom:-5%;width:40%;height:85%;
+ background:linear-gradient(90deg,#090909,#292020,#090909);
+ clip-path:polygon(35% 0,65% 4%,75% 20%,100% 42%,
+ 88% 55%,80% 100%,15% 100%,22% 55%,0 40%,25% 22%);
+ opacity:.75;
+ filter:drop-shadow(0 0 30px #e5091433);
 }
-.games{
-display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+.screen:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,#080808 5%,transparent 80%),
+ linear-gradient(0deg,#080808 0%,transparent 45%);
+ pointer-events:none;
 }
-.game{
-min-height:115px;border:1px solid #333;border-radius:12px;
-background:linear-gradient(145deg,#242424,#101010);
-padding:16px;display:flex;flex-direction:column;
-justify-content:flex-end;position:relative;overflow:hidden;
+.content{
+ position:relative;z-index:2;
+ width:100%;padding:35px 7%;
 }
-.game:before{
-content:"";position:absolute;top:0;right:0;width:55px;height:55px;
-background:#e50914;opacity:.12;border-radius:0 0 0 55px;
+.logo{
+ font-size:clamp(25px,4vw,48px);
+ font-weight:1000;letter-spacing:3px;
 }
-.game h3{font-size:15px}
-.game p{font-size:11px;color:#999;margin-top:6px}
-.original{border:1px solid #e50914}
+.logo span{color:#ed171f}
+.tag{
+ color:#aaa;letter-spacing:4px;
+ font-size:11px;margin-top:7px;
+}
+.info{margin-top:45px}
+.info h1{
+ font-size:clamp(28px,5vw,55px);
+ font-weight:1000;line-height:1.05;
+}
+.info h1 span{color:#ed171f}
+.info p{
+ color:#aaa;font-size:13px;
+ margin-top:12px;max-width:350px;
+ line-height:1.6;
+}
+.buttons{
+ display:flex;flex-wrap:wrap;
+ gap:10px;margin-top:28px;
+ max-width:430px;
+}
 button{
-background:#e50914;color:white;border:0;padding:12px;
-border-radius:7px;font-weight:bold;margin-top:12px;
+ padding:14px 20px;
+ border:1px solid #ed171f;
+ border-radius:4px;
+ background:#ed171f;color:white;
+ font-weight:bold;letter-spacing:1px;
+ cursor:pointer;
 }
-.feature-grid{
-display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+button.secondary{
+ background:#171717;border-color:#555;
 }
-.feature{
-background:#171717;border:1px solid #333;border-radius:10px;
-padding:16px 10px;text-align:center;
+button:hover{background:#a90d14}
+button.secondary:hover{border-color:#ed171f}
+.footer{
+ margin-top:35px;color:#666;
+ font-size:10px;letter-spacing:2px;
 }
-.feature h3{font-size:13px}
-.feature p{font-size:11px;color:#999;margin-top:5px}
-.bottom{
-text-align:center;color:#555;font-size:11px;
-padding:25px 10px;
+.rotate{
+ display:none;position:fixed;inset:0;
+ background:#080808;z-index:10;
+ align-items:center;justify-content:center;
+ text-align:center;padding:30px;
 }
-@media(min-width:700px){
-.games{grid-template-columns:repeat(4,1fr)}
-main{max-width:1100px;margin:auto}
+.rotate h2{color:#ed171f;margin-bottom:12px}
+@media(orientation:portrait){
+ .rotate{display:flex}
+}
+@media(max-height:430px){
+ .content{padding:15px 6%}
+ .info{margin-top:18px}
+ .info h1{font-size:30px}
+ .info p{margin-top:6px}
+ .buttons{margin-top:13px}
+ .footer{margin-top:12px}
 }
 </style>
 </head>
+
 <body>
+<div class="screen">
+ <div class="content">
+  <div class="logo">COMBAT <span>ARENA</span></div>
+  <div class="tag">ENTER THE BATTLEFIELD</div>
 
-<header>
-<div class="logo">COMBAT <span>ARENA</span></div>
-<div class="profile">PLAYER ZONE</div>
-</header>
+  <div class="info">
+   <h1>YOUR BATTLE.<br><span>YOUR LEGACY.</span></h1>
+   <p>
+    Enter the arena. Choose your battlefield.
+    Build your legacy and rise above the competition.
+   </p>
 
-<main>
+   <div class="buttons">
+    <button onclick="message('Google login will be connected later.')">
+     CONTINUE WITH GOOGLE
+    </button>
+    <button class="secondary"
+     onclick="message('Guest access is coming soon.')">
+     GUEST LOGIN
+    </button>
+    <button class="secondary"
+     onclick="message('Player registration is coming soon.')">
+     CREATE ACCOUNT
+    </button>
+   </div>
+  </div>
 
-<div class="welcome">
-<h2>WELCOME TO THE ARENA</h2>
-<p>Your gaming world. Your battlefield.</p>
+  <div class="footer">COMBAT ARENA © 2026 | ALL RIGHTS RESERVED</div>
+ </div>
 </div>
 
-<div class="section-title">GAME LIBRARY</div>
-
-<div class="games">
-
-<div class="game">
-<h3>CALL OF DUTY MOBILE</h3>
-<p>Mobile combat experience</p>
-<button onclick="openGame('Call of Duty Mobile')">ENTER</button>
+<div class="rotate">
+ <div>
+  <h2>ROTATE YOUR DEVICE</h2>
+  <p>Please turn your phone sideways to enter Combat Arena.</p>
+  <p style="font-size:35px;margin-top:20px">↻ 📱</p>
+ </div>
 </div>
-
-<div class="game">
-<h3>BLOOD STRIKE</h3>
-<p>Battle your way to victory</p>
-<button onclick="openGame('Blood Strike')">ENTER</button>
-</div>
-
-<div class="game">
-<h3>FREE FIRE</h3>
-<p>Survival and action</p>
-<button onclick="openGame('Free Fire')">ENTER</button>
-</div>
-
-<div class="game">
-<h3>PUBG MOBILE</h3>
-<p>Battle royale zone</p>
-<button onclick="openGame('PUBG Mobile')">ENTER</button>
-</div>
-
-<div class="game original">
-<h3>COMBAT ARENA ORIGINAL</h3>
-<p>Our own game — coming soon</p>
-<button onclick="openGame('Combat Arena Original')">EXPLORE</button>
-</div>
-
-</div>
-
-<div class="section-title">ARENA FEATURES</div>
-
-<div class="feature-grid">
-
-<div class="feature">
-<h3>TOURNAMENTS</h3>
-<p>Competitive events</p>
-</div>
-
-<div class="feature">
-<h3>LEADERBOARD</h3>
-<p>Player rankings</p>
-</div>
-
-<div class="feature">
-<h3>ARMORY</h3>
-<p>Explore cosmetics</p>
-</div>
-
-<div class="feature">
-<h3>MY PROFILE</h3>
-<p>Player identity</p>
-</div>
-
-<div class="feature">
-<h3>SETTINGS</h3>
-<p>App preferences</p>
-</div>
-
-<div class="feature">
-<h3>NEWS</h3>
-<p>Arena updates</p>
-</div>
-
-</div>
-
-<div class="bottom">
-COMBAT ARENA • BUILT FOR GAMERS
-</div>
-
-</main>
 
 <script>
-function openGame(name){
-alert(name+" is not connected yet. Coming soon!");
+function message(text){
+ alert(text);
 }
 </script>
-
 </body>
-  </html>
-  
+</html>
