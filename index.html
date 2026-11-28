@@ -295,30 +295,21 @@ let audioContext = null;
 
  
 function playIntroSound(){
-  try{
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if(!AudioContextClass) return;
+  const combatTrack = new Audio("NO BRAKES - Track 2 - Treblo (2).ogg");
 
-    audioContext = new AudioContextClass();
+  combatTrack.loop = true;
+  combatTrack.volume = 0.85;
 
-    if(audioContext.state === "suspended"){
-      audioContext.resume();
-    }
+  combatTrack.play().catch(error => {
+    console.log("Music playback error:", error);
+  });
 
-    const ctx = audioContext;
-    const master = ctx.createGain();
-    master.gain.value = 0.0001;
-    master.connect(ctx.destination);
-
-    const now = ctx.currentTime;
-    master.gain.setTargetAtTime(0.18, now, 0.8);
-
-    const melody = [
-      110,146.83,164.81,146.83,
-      130.81,164.81,196,164.81,
-      110,146.83,174.61,146.83,
-      130.81,164.81,146.83,110
-    ];
+  setTimeout(() => {
+    combatTrack.pause();
+    combatTrack.currentTime = 0;
+  }, 120000);
+  }
+  
 
     let step = 0;
 
