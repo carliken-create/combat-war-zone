@@ -110,7 +110,9 @@ function comingSoon(){
  alert("This feature is coming soon!");
 }
  function openCODM(){
-document.getElementById("codm-screen").style.display = "block";
+let screen = document.getElementById("codm-screen");
+screen.style.display = "block";
+screen.scrollIntoView({behavior:"smooth"});
  }
 </script>
 </body>
