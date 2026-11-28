@@ -97,15 +97,11 @@ padding:18px;display:flex;flex-direction:column;justify-content:space-between}
 <button onclick="connectCODM()">CONNECT ACCOUNT</button>
 <button onclick="document.getElementById('codm-screen').style.display='none'">BACK</button>
 </div>
+
  
  <div id="codm-profile" style="display:none;background:#101010;color:white;padding:20px;margin-top:15px;border:1px solid red;border-radius:10px;">
 <h2 style="color:red;">CODM PLAYER PROFILE</h2>
-
-<div style="text-align:center;padding:15px;">
-<div style="font-size:55px;">🎮</div>
-<h3 id="profile-name">Player Name</h3>
-<p>CALL OF DUTY MOBILE</p>
-</div>
+<div id="profile-avatar" style="width:110px;height:110px;margin:auto;border-radius:50%;border:3px solid #e6b800;background-image:url('combat_arena_soldier_avatars.png');background-size:300% 200%;background-position:0% 0%;"></div>
 
 <p><b>UID:</b> <span id="profile-uid">Not connected</span></p>
 <p><b>Region:</b> <span id="profile-region">Not selected</span></p>
