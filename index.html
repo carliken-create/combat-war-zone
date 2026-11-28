@@ -58,7 +58,28 @@ style="width:220px;height:180px;object-fit:contain;margin-bottom:15px;">
   <h2 id="loading-number" style="color:#e6b800;">0%</h2>
   <p style="color:#888;font-size:12px;">INITIALIZING GAME SYSTEM</p>
 </div>
+function startCombatIntro() {
+  const audio = new (window.AudioContext || window.webkitAudioContext)();
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
 
+  oscillator.type = "sawtooth";
+  oscillator.frequency.setValueAtTime(110, audio.currentTime);
+  oscillator.frequency.exponentialRampToValueAtTime(440, audio.currentTime + 2);
+
+  gain.gain.setValueAtTime(0.15, audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 3);
+
+  oscillator.connect(gain);
+  gain.connect(audio.destination);
+
+  oscillator.start();
+  oscillator.stop(audio.currentTime + 3);
+
+  setTimeout(function() {
+    document.getElementById("game-loading").style.display = "none";
+  }, 3000);
+}
 <script>
 let progress = 0;
 let loadingTimer = setInterval(function(){
