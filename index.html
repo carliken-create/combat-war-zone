@@ -293,36 +293,89 @@ const loadingTimer = setInterval(()=>{
 // Original electronic intro sound, activated by the player's tap.
 let audioContext = null;
 
+ 
 function playIntroSound(){
   try{
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if(!AudioContextClass) return;
 
     audioContext = new AudioContextClass();
-    if(audioContext.state === "suspended") audioContext.resume();
 
-    const master = audioContext.createGain();
-    master.gain.setValueAtTime(0.0001,audioContext.currentTime);
-    master.gain.exponentialRampToValueAtTime(0.16,audioContext.currentTime+0.4);
-    master.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+4);
-    master.connect(audioContext.destination);
+    if(audioContext.state === "suspended"){
+      audioContext.resume();
+    }
 
-    [65,98,130,196].forEach((frequency,index)=>{
-      const osc = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      osc.type = index===0 ? "sawtooth" : "sine";
-      osc.frequency.setValueAtTime(frequency,audioContext.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(frequency*2,audioContext.currentTime+3);
-      gain.gain.value = index===0 ? 0.35 : 0.12;
+    const ctx = audioContext;
+    const master = ctx.createGain();
+    master.gain.value = 0.0001;
+    master.connect(ctx.destination);
+
+    const now = ctx.currentTime;
+    master.gain.setTargetAtTime(0.18, now, 0.8);
+
+    const melody = [
+      110,146.83,164.81,146.83,
+      130.81,164.81,196,164.81,
+      110,146.83,174.61,146.83,
+      130.81,164.81,146.83,110
+    ];
+
+    let step = 0;
+
+    function playNote(freq, duration, volume, type){
+      if(ctx.state !== "running") return;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = type;
+      osc.frequency.value = freq;
+
+      gain.gain.setValueAtTime(0.0001,ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(volume,ctx.currentTime+0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+duration);
+
       osc.connect(gain);
       gain.connect(master);
+
       osc.start();
-      osc.stop(audioContext.currentTime+4);
-    });
+      osc.stop(ctx.currentTime+duration+0.05);
+    }
+
+    const musicLoop = setInterval(()=>{
+      const note = melody[step % melody.length];
+
+      playNote(note,0.42,0.09,"triangle");
+      playNote(note/2,0.5,0.12,"sawtooth");
+
+      if(step % 4 === 0){
+        playNote(note*2,0.65,0.035,"sine");
+      }
+
+      step++;
+    },450);
+
+    // Keep soundtrack playing for 2 minutes.
+    setTimeout(()=>{
+      clearInterval(musicLoop);
+
+      master.gain.setTargetAtTime(
+        0.0001,
+        ctx.currentTime,
+        0.7
+      );
+
+      setTimeout(()=>{
+        ctx.close().catch(()=>{});
+      },3000);
+
+    },120000);
+
   }catch(error){
-    console.log("Audio unavailable",error);
+    console.log("Intro soundtrack error:",error);
   }
-}
+  }
+  
 
 $("startButton").addEventListener("click",()=>{
   playIntroSound();
