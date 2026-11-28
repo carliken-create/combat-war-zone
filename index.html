@@ -81,6 +81,22 @@ padding:18px;display:flex;flex-direction:column;justify-content:space-between}
   </div>
  </section>
 
+ <div id="codm-screen" style="display:none; background:#151515; color:white; padding:20px; border:1px solid red; border-radius:10px;">
+<h2 style="color:red;">CALL OF DUTY MOBILE</h2>
+<p>CONNECT YOUR CODM ACCOUNT</p>
+
+<label>CODM PLAYER NAME</label>
+<input id="codm-name" placeholder="Enter player name" style="width:100%;padding:12px;margin:8px 0;">
+
+<label>CODM UID</label>
+<input id="codm-uid" placeholder="Enter your UID" style="width:100%;padding:12px;margin:8px 0;">
+
+<label>PLAYER REGION</label>
+<input id="codm-region" placeholder="Enter region" style="width:100%;padding:12px;margin:8px 0;">
+
+<button onclick="alert('Details saved for demo!')">CONNECT ACCOUNT</button>
+<button onclick="document.getElementById('codm-screen').style.display='none'">BACK</button>
+</div>
  <div class="notice">COMBAT ARENA © 2026 | GUEST PREVIEW</div>
 </div>
 
@@ -93,9 +109,8 @@ function enterLobby(){
 function comingSoon(){
  alert("This feature is coming soon!");
 }
-
-function openCODM(){
- alert("CALL OF DUTY MOBILE selected! Game launching will be connected later.");
+ function openCODM(){
+document.getElementById("codm-screen").style.display = "block";
  }
 </script>
 </body>
