@@ -97,7 +97,41 @@ padding:18px;display:flex;flex-direction:column;justify-content:space-between}
 <button onclick="connectCODM()">CONNECT ACCOUNT</button>
 <button onclick="document.getElementById('codm-screen').style.display='none'">BACK</button>
 </div>
+<h3 style="text-align:center;color:#e6b800;">CHOOSE YOUR SOLDIER</h3>
 
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;">
+
+<div onclick="chooseAvatar('0% 0%')" style="cursor:pointer;color:white;">
+<div style="height:85px;background-image:url('combat_arena_soldier_avatars.png');background-size:300% 200%;background-position:0% 0%;border:2px solid #e6b800;border-radius:10px;"></div>
+Ghost
+</div>
+
+<div onclick="chooseAvatar('50% 0%')" style="cursor:pointer;color:white;">
+<div style="height:85px;background-image:url('combat_arena_soldier_avatars.png');background-size:300% 200%;background-position:50% 0%;border:2px solid #e6b800;border-radius:10px;"></div>
+Task Force
+</div>
+
+<div onclick="chooseAvatar('100% 0%')" style="cursor:pointer;color:white;">
+<div style="height:85px;background-image:url('combat_arena_soldier_avatars.png');background-size:300% 200%;background-position:100% 0%;border:2px solid #e6b800;border-radius:10px;"></div>
+Sniper
+</div>
+
+<div onclick="chooseAvatar('0% 100%')" style="cursor:pointer;color:white;">
+<div style="height:85px;background-image:url('combat_arena_soldier_avatars.png');background-size:300% 200%;background-position:0% 100%;border:2px solid #e6b800;border-radius:10px;"></div>
+Shadow
+</div>
+
+<div onclick="chooseAvatar('50% 100%')" style="cursor:pointer;color:white;">
+<div style="height:85px;background-image:url('combat_arena_soldier_avatars.png');background-size:300% 200%;background-position:50% 100%;border:2px solid #e6b800;border-radius:10px;"></div>
+Elite
+</div>
+
+<div onclick="chooseAvatar('100% 100%')" style="cursor:pointer;color:white;">
+<div style="height:85px;background-image:url('combat_arena_soldier_avatars.png');background-size:300% 200%;background-position:100% 100%;border:2px solid #e6b800;border-radius:10px;"></div>
+Legend
+</div>
+
+</div>
  
  <div id="codm-profile" style="display:none;background:#101010;color:white;padding:20px;margin-top:15px;border:1px solid red;border-radius:10px;">
 <h2 style="color:red;">CODM PLAYER PROFILE</h2>
@@ -146,6 +180,13 @@ document.getElementById("profile-region").textContent = region;
 document.getElementById("codm-screen").style.display = "none";
 document.getElementById("codm-profile").style.display = "block";
 document.getElementById("codm-profile").scrollIntoView({behavior:"smooth"});
+ }
+ function chooseAvatar(position){
+    const avatar = document.getElementById("profile-avatar");
+
+    avatar.style.backgroundPosition = position;
+
+    alert("Soldier avatar selected successfully!");
  }
 </script>
 </body>
