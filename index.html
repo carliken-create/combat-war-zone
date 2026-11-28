@@ -1,130 +1,112 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Combat Arena</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
- background:#080808;
- color:white;
- font-family:Arial,sans-serif;
- min-height:100vh;
- overflow:hidden;
+body{background:#080808;color:white;font-family:Arial,sans-serif}
+button{cursor:pointer;color:white;font-weight:bold}
+.login{
+ min-height:100vh;display:flex;align-items:center;
+ background:linear-gradient(90deg,#050505 5%,#050505bb 45%,transparent),
+ url("file_00000000d0608210a4439e969b82a184.png") center/cover;
 }
-
-.screen{
- min-height:100vh;
- display:flex;
- align-items:center;
- position:relative;
- background-image:
- linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.65) 40%,rgba(0,0,0,.08) 100%),
- url("file_00000000d0608210a4439e969b82a184.png");
- background-size:cover;
- background-position:center;
-}
-
-.content{
- position:relative;
- z-index:2;
- padding:35px 7%;
- width:100%;
-}
-
-.logo{
- font-size:clamp(30px,5vw,55px);
- font-weight:1000;
- letter-spacing:3px;
- text-shadow:0 3px 15px black;
-}
-
-.logo span{color:#ed171f}
-
-.buttons{
- display:flex;
- flex-wrap:wrap;
- gap:12px;
- margin-top:35px;
-}
-
-button{
- padding:15px 22px;
- border:1px solid #ed171f;
- border-radius:4px;
- background:#ed171f;
- color:white;
- font-weight:bold;
- letter-spacing:1px;
- cursor:pointer;
-}
-
-.secondary{
- background:#151515;
- border-color:#777;
-}
-
-.footer{
- margin-top:35px;
- color:#ddd;
- font-size:11px;
- letter-spacing:3px;
-}
-
-.rotate{
- display:none;
- position:fixed;
- inset:0;
- background:#080808;
- z-index:10;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:25px;
-}
-
-.rotate h2{color:#ed171f;margin-bottom:12px}
- 
+.login-content{padding:35px 7%;width:100%}
+.logo{font-size:clamp(30px,5vw,55px);font-weight:1000;letter-spacing:3px}
+.red{color:#ed171f}
+.tagline{color:#aaa;letter-spacing:3px;margin-top:8px;font-size:12px}
+.buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:35px}
+.btn{padding:15px 22px;background:#ed171f;border:1px solid #ed171f;border-radius:3px}
+.btn.dark{background:#171717;border-color:#777}
+.footer{margin-top:35px;color:#bbb;font-size:11px;letter-spacing:3px}
+#lobby{display:none;min-height:100vh;background:
+linear-gradient(120deg,#080808,#191010,#080808)}
+header{padding:18px 5%;border-bottom:1px solid #482020;
+display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.player{color:#aaa;font-size:12px}
+.hero{padding:35px 5%;background:
+linear-gradient(90deg,#080808ee,#08080877),
+url("file_00000000d0608210a4439e969b82a184.png") center 35%/cover}
+.hero h1{font-size:clamp(28px,5vw,48px)}
+.hero p{color:#bbb;margin-top:10px}
+.section{padding:25px 5%}
+.section h2{font-size:19px;letter-spacing:2px;margin-bottom:16px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.game{min-height:115px;background:#191919;border:1px solid #542020;
+padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.game strong{font-size:16px}
+.game span{font-size:11px;color:#ed171f}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.feature{padding:20px;background:#151515;border:1px solid #333;text-align:center}
+.feature b{display:block;margin-bottom:8px}
+.feature small{color:#999}
+.feature button{margin-top:12px;padding:8px;background:#a90d14;border:0}
+.notice{padding:15px 5%;color:#999;font-size:11px}
 </style>
 </head>
-
 <body>
 
-<div class="screen">
- <div class="content">
-
-  <div class="logo">
-   COMBAT <span>ARENA</span>
-  </div>
-
+<div id="login" class="login">
+ <div class="login-content">
+  <div class="logo">COMBAT <span class="red">ARENA</span></div>
+  <div class="tagline">MILITARY GAMING COMMUNITY</div>
   <div class="buttons">
-   <button onclick="alert('Google login will be connected later.')">
-    CONTINUE WITH GOOGLE
-   </button>
-
-   <button class="secondary"
-   onclick="alert('Guest login is coming soon.')">
-    GUEST LOGIN
-   </button>
-
-   <button class="secondary"
-   onclick="alert('Account creation is coming soon.')">
-    CREATE ACCOUNT
-   </button>
+   <button class="btn" onclick="alert('Google login will be connected later.')">CONTINUE WITH GOOGLE</button>
+   <button class="btn dark" onclick="enterLobby()">GUEST LOGIN</button>
+   <button class="btn dark" onclick="alert('Account registration is coming soon.')">CREATE ACCOUNT</button>
   </div>
-
-  <div class="footer">
-   PLAY • COMPETE • WIN
-   <br><br>
-   COMBAT ARENA © 2026
-  </div>
-
+  <div class="footer">PLAY • COMPETE • WIN<br><br>COMBAT ARENA © 2026</div>
  </div>
 </div>
 
+<div id="lobby">
+ <header>
+  <div class="logo">COMBAT <span class="red">ARENA</span></div>
+  <div class="player">PLAYER: GUEST | RANK: RECRUIT</div>
+ </header>
+
+ <div class="hero">
+  <h1>WELCOME TO THE <span class="red">ARENA</span></h1>
+  <p>Your battlefield. Your competition. Your legacy.</p>
+ </div>
+
+ <section class="section">
+  <h2>SELECT YOUR <span class="red">GAME</span></h2>
+  <div class="games">
+   <div class="game"><strong>CALL OF DUTY MOBILE</strong><span>SELECT GAME →</span></div>
+   <div class="game"><strong>BLOOD STRIKE</strong><span>SELECT GAME →</span></div>
+   <div class="game"><strong>FREE FIRE</strong><span>SELECT GAME →</span></div>
+   <div class="game"><strong>PUBG MOBILE</strong><span>SELECT GAME →</span></div>
+   <div class="game"><strong>COMBAT ARENA ORIGINAL</strong><span>COMING SOON</span></div>
+  </div>
+ </section>
+
+ <section class="section">
+  <h2>ARENA <span class="red">COMMAND</span></h2>
+  <div class="features">
+   <div class="feature"><b>TOURNAMENTS</b><small>Competitive events</small><br><button onclick="comingSoon()">OPEN</button></div>
+   <div class="feature"><b>LEADERBOARD</b><small>Top players</small><br><button onclick="comingSoon()">OPEN</button></div>
+   <div class="feature"><b>ARMORY</b><small>Weapons and gear</small><br><button onclick="comingSoon()">OPEN</button></div>
+   <div class="feature"><b>MY PROFILE</b><small>Player information</small><br><button onclick="comingSoon()">OPEN</button></div>
+   <div class="feature"><b>SETTINGS</b><small>Game preferences</small><br><button onclick="comingSoon()">OPEN</button></div>
+   <div class="feature"><b>NEWS</b><small>Arena updates</small><br><button onclick="comingSoon()">OPEN</button></div>
+  </div>
+ </section>
+ <div class="notice">COMBAT ARENA © 2026 | GUEST PREVIEW</div>
+</div>
+
+<script>
+function enterLobby(){
+ document.getElementById("login").style.display="none";
+ document.getElementById("lobby").style.display="block";
+ window.scrollTo(0,0);
+}
+function comingSoon(){
+ alert("This feature is coming soon!");
+}
+</script>
 </body>
-</html>
+ </html>
+                                                                                                                   
