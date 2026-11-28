@@ -127,7 +127,12 @@ function comingSoon(){
  alert("This feature is coming soon!");
 }
  function openCODM(){
-  function connectCODM(){
+let screen = document.getElementById("codm-screen");
+screen.style.display = "block";
+screen.scrollIntoView({behavior:"smooth"});
+}
+
+function connectCODM(){
 let name = document.getElementById("codm-name").value;
 let uid = document.getElementById("codm-uid").value;
 let region = document.getElementById("codm-region").value;
@@ -143,10 +148,7 @@ document.getElementById("profile-region").textContent = region;
 
 document.getElementById("codm-screen").style.display = "none";
 document.getElementById("codm-profile").style.display = "block";
- }
-let screen = document.getElementById("codm-screen");
-screen.style.display = "block";
-screen.scrollIntoView({behavior:"smooth"});
+document.getElementById("codm-profile").scrollIntoView({behavior:"smooth"});
  }
 </script>
 </body>
