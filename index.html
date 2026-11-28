@@ -69,7 +69,15 @@ let loadingTimer = setInterval(function(){
   if(progress >= 100){
     clearInterval(loadingTimer);
     setTimeout(function(){
-      document.getElementById("game-loading").style.display = "none";
+      document.getElementById("game-loading").innerHTML = `
+  <img src="combat_arena_soldier_avatars.png"
+  style="width:220px;height:180px;object-fit:contain;">
+  <h1 style="color:#e6b800;">COMBAT ARENA</h1>
+  <button onclick="startCombatIntro()"
+  style="padding:15px 35px;background:#e6b800;color:black;font-weight:bold;border:0;border-radius:8px;">
+  TAP TO START
+  </button>
+`;
     }, 800);
   }
 }, 80);
