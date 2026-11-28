@@ -1,137 +1,131 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808">
 <title>Combat Arena</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
- background:#080808;color:white;
+ background:#080808;
+ color:white;
  font-family:Arial,sans-serif;
- min-height:100vh;overflow:hidden;
-}
-.screen{
- min-height:100vh;position:relative;
- display:flex;align-items:center;
- background:
- radial-gradient(ellipse at 65% 65%,#55120e 0%,transparent 42%),
- linear-gradient(110deg,#080808 15%,#171010 55%,#090909);
+ min-height:100vh;
  overflow:hidden;
 }
-.screen:before{
- content:"";position:absolute;
- right:8%;bottom:-5%;width:40%;height:85%;
- background:linear-gradient(90deg,#090909,#292020,#090909);
- clip-path:polygon(35% 0,65% 4%,75% 20%,100% 42%,
- 88% 55%,80% 100%,15% 100%,22% 55%,0 40%,25% 22%);
- opacity:.75;
- filter:drop-shadow(0 0 30px #e5091433);
+
+.screen{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ position:relative;
+ background-image:
+ linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.65) 40%,rgba(0,0,0,.08) 100%),
+ url("file_00000000d0608210a4439e969b82a184.png");
+ background-size:cover;
+ background-position:center;
 }
-.screen:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(90deg,#080808 5%,transparent 80%),
- linear-gradient(0deg,#080808 0%,transparent 45%);
- pointer-events:none;
-}
+
 .content{
- position:relative;z-index:2;
- width:100%;padding:35px 7%;
+ position:relative;
+ z-index:2;
+ padding:35px 7%;
+ width:100%;
 }
+
 .logo{
- font-size:clamp(25px,4vw,48px);
- font-weight:1000;letter-spacing:3px;
+ font-size:clamp(30px,5vw,55px);
+ font-weight:1000;
+ letter-spacing:3px;
+ text-shadow:0 3px 15px black;
 }
+
 .logo span{color:#ed171f}
-.tag{
- color:#aaa;letter-spacing:4px;
- font-size:11px;margin-top:7px;
-}
-.info{margin-top:45px}
-.info h1{
- font-size:clamp(28px,5vw,55px);
- font-weight:1000;line-height:1.05;
-}
-.info h1 span{color:#ed171f}
-.info p{
- color:#aaa;font-size:13px;
- margin-top:12px;max-width:350px;
- line-height:1.6;
-}
+
 .buttons{
- display:flex;flex-wrap:wrap;
- gap:10px;margin-top:28px;
- max-width:430px;
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:35px;
 }
+
 button{
- padding:14px 20px;
+ padding:15px 22px;
  border:1px solid #ed171f;
  border-radius:4px;
- background:#ed171f;color:white;
- font-weight:bold;letter-spacing:1px;
+ background:#ed171f;
+ color:white;
+ font-weight:bold;
+ letter-spacing:1px;
  cursor:pointer;
 }
-button.secondary{
- background:#171717;border-color:#555;
+
+.secondary{
+ background:#151515;
+ border-color:#777;
 }
-button:hover{background:#a90d14}
-button.secondary:hover{border-color:#ed171f}
+
 .footer{
- margin-top:35px;color:#666;
- font-size:10px;letter-spacing:2px;
+ margin-top:35px;
+ color:#ddd;
+ font-size:11px;
+ letter-spacing:3px;
 }
+
 .rotate{
- display:none;position:fixed;inset:0;
- background:#080808;z-index:10;
- align-items:center;justify-content:center;
- text-align:center;padding:30px;
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#080808;
+ z-index:10;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:25px;
 }
+
 .rotate h2{color:#ed171f;margin-bottom:12px}
+
 @media(orientation:portrait){
  .rotate{display:flex}
-}
-@media(max-height:430px){
- .content{padding:15px 6%}
- .info{margin-top:18px}
- .info h1{font-size:30px}
- .info p{margin-top:6px}
- .buttons{margin-top:13px}
- .footer{margin-top:12px}
 }
 </style>
 </head>
 
 <body>
+
 <div class="screen">
  <div class="content">
-  <div class="logo">COMBAT <span>ARENA</span></div>
-  <div class="tag">ENTER THE BATTLEFIELD</div>
 
-  <div class="info">
-   <h1>YOUR BATTLE.<br><span>YOUR LEGACY.</span></h1>
-   <p>
-    Enter the arena. Choose your battlefield.
-    Build your legacy and rise above the competition.
-   </p>
-
-   <div class="buttons">
-    <button onclick="message('Google login will be connected later.')">
-     CONTINUE WITH GOOGLE
-    </button>
-    <button class="secondary"
-     onclick="message('Guest access is coming soon.')">
-     GUEST LOGIN
-    </button>
-    <button class="secondary"
-     onclick="message('Player registration is coming soon.')">
-     CREATE ACCOUNT
-    </button>
-   </div>
+  <div class="logo">
+   COMBAT <span>ARENA</span>
   </div>
 
-  <div class="footer">COMBAT ARENA © 2026 | ALL RIGHTS RESERVED</div>
+  <div class="buttons">
+   <button onclick="alert('Google login will be connected later.')">
+    CONTINUE WITH GOOGLE
+   </button>
+
+   <button class="secondary"
+   onclick="alert('Guest login is coming soon.')">
+    GUEST LOGIN
+   </button>
+
+   <button class="secondary"
+   onclick="alert('Account creation is coming soon.')">
+    CREATE ACCOUNT
+   </button>
+  </div>
+
+  <div class="footer">
+   PLAY • COMPETE • WIN
+   <br><br>
+   COMBAT ARENA © 2026
+  </div>
+
  </div>
 </div>
 
@@ -143,10 +137,5 @@ button.secondary:hover{border-color:#ed171f}
  </div>
 </div>
 
-<script>
-function message(text){
- alert(text);
-}
-</script>
 </body>
 </html>
