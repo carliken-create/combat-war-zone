@@ -88,8 +88,8 @@ padding:18px;display:flex;flex-direction:column;justify-content:space-between}
 function enterLobby(){
  document.getElementById("login").style.display="none";
  document.getElementById("lobby").style.display="block";
- window.scrollTo(0,0);
-}
+ document.body.style.overflow="auto";
+ } 
 function comingSoon(){
  function openCODM(){
  alert("This feature is coming soon!");
