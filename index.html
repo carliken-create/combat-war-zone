@@ -94,9 +94,26 @@ padding:18px;display:flex;flex-direction:column;justify-content:space-between}
 <label>PLAYER REGION</label>
 <input id="codm-region" placeholder="Enter region" style="width:100%;padding:12px;margin:8px 0;">
 
-<button onclick="alert('Details saved for demo!')">CONNECT ACCOUNT</button>
+<button onclick="connectCODM()">CONNECT ACCOUNT</button>
 <button onclick="document.getElementById('codm-screen').style.display='none'">BACK</button>
 </div>
+ <div id="codm-profile" style="display:none;background:#101010;color:white;padding:20px;margin-top:15px;border:1px solid red;border-radius:10px;">
+<h2 style="color:red;">CODM PLAYER PROFILE</h2>
+
+<div style="text-align:center;padding:15px;">
+<div style="font-size:55px;">🎮</div>
+<h3 id="profile-name">Player Name</h3>
+<p>CALL OF DUTY MOBILE</p>
+</div>
+
+<p><b>UID:</b> <span id="profile-uid">Not connected</span></p>
+<p><b>Region:</b> <span id="profile-region">Not selected</span></p>
+<p><b>Rank:</b> <span id="profile-rank">Not provided</span></p>
+
+<button onclick="document.getElementById('codm-screen').style.display='block';document.getElementById('codm-profile').style.display='none';">EDIT PROFILE</button>
+
+<button onclick="document.getElementById('codm-profile').style.display='none';">BACK</button>
+ </div>
  <div class="notice">COMBAT ARENA © 2026 | GUEST PREVIEW</div>
 </div>
 
@@ -110,6 +127,23 @@ function comingSoon(){
  alert("This feature is coming soon!");
 }
  function openCODM(){
+  function connectCODM(){
+let name = document.getElementById("codm-name").value;
+let uid = document.getElementById("codm-uid").value;
+let region = document.getElementById("codm-region").value;
+
+if(!name || !uid || !region){
+alert("Please fill in all your CODM details!");
+return;
+}
+
+document.getElementById("profile-name").textContent = name;
+document.getElementById("profile-uid").textContent = uid;
+document.getElementById("profile-region").textContent = region;
+
+document.getElementById("codm-screen").style.display = "none";
+document.getElementById("codm-profile").style.display = "block";
+ }
 let screen = document.getElementById("codm-screen");
 screen.style.display = "block";
 screen.scrollIntoView({behavior:"smooth"});
