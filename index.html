@@ -310,12 +310,18 @@ function playIntroSound(){
   }, 120000);
   }
 
-  
+  const combatTrack = new Audio("NO BRAKES - Track 2 - Treblo (2).ogg");
+combatTrack.loop = true;
+combatTrack.volume = 0.85;
 
 $("startButton").addEventListener("click",()=>{
-  playIntroSound();
+  combatTrack.currentTime = 0;
+  combatTrack.play().catch(error=>{
+    console.log("Music error:",error);
+  });
   showScreen("continueScreen");
 });
+;
 
 $("continueButton").addEventListener("click",()=>{
   showScreen("login");
