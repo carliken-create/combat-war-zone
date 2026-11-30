@@ -290,10 +290,9 @@ const loadingTimer = setInterval(()=>{
   }
 },60);
 
-
-const combatTrack = new Audio("NO BRAKES - Track 2 - Treblo (2).oga");
+  const combatTrack = new Audio("Track 2.mp3");
 combatTrack.loop = true;
-combatTrack.volume = 0.85;
+combatTrack.volume = 1.85;
 
 $("startButton").addEventListener("click",()=>{
   combatTrack.currentTime = 0;
