@@ -291,9 +291,16 @@ const loadingTimer = setInterval(()=>{
 },60);
 
 
-  const combatTrack = new Audio("NO BRAKES - Track 2 - Treblo (2).ogg");
+const combatTrack = new Audio("NO BRAKES - Track 2 - Treblo (2).oga");
 combatTrack.loop = true;
 combatTrack.volume = 0.85;
+
+$("startButton").addEventListener("click",()=>{
+  combatTrack.currentTime = 0;
+  combatTrack.play().catch(error=>{
+    console.log("Music error:",error);
+  });
+});
 
 $("startButton").addEventListener("click",()=>{
   combatTrack.currentTime = 0;
