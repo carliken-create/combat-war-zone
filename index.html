@@ -290,9 +290,9 @@ const loadingTimer = setInterval(()=>{
   }
 },60);
 
-  const combatTrack = new Audio("Track 2.mp3");
+ const combatTrack = new Audio("combat-arena-theme.mp3");
 combatTrack.loop = true;
-combatTrack.volume = 0.85;
+combatTrack.volume = 1.0;
 
 $("startButton").addEventListener("click",()=>{
   combatTrack.currentTime = 0;
