@@ -374,24 +374,76 @@ function startCombatBattleSound() {
     osc.stop(time + 0.26);
   }
 
-  function drum(time) {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+function drum(time) {
+  // Deep battlefield kick
+  const kick = ctx.createOscillator();
+  const kickGain = ctx.createGain();
 
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(130, time);
-    osc.frequency.exponentialRampToValueAtTime(42, time + 0.12);
+  kick.type = "sine";
+  kick.frequency.setValueAtTime(150, time);
+  kick.frequency.exponentialRampToValueAtTime(35, time + 0.18);
 
-    gain.gain.setValueAtTime(0.8, time);
-    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.18);
+  kickGain.gain.setValueAtTime(0.9, time);
+  kickGain.gain.exponentialRampToValueAtTime(0.001, time + 0.3);
 
-    osc.connect(gain);
-    gain.connect(master);
+  kick.connect(kickGain);
+  kickGain.connect(master);
+  kick.start(time);
+  kick.stop(time + 0.31);
 
-    osc.start(time);
-    osc.stop(time + 0.2);
+  // Sharp military snare impact
+  const snare = ctx.createOscillator();
+  const snareGain = ctx.createGain();
+
+  snare.type = "triangle";
+  snare.frequency.value = 190;
+
+  snareGain.gain.setValueAtTime(0.45, time + 0.12);
+  snareGain.gain.exponentialRampToValueAtTime(0.001, time + 0.32);
+
+  snare.connect(snareGain);
+  snareGain.connect(master);
+  snare.start(time + 0.12);
+  snare.stop(time + 0.33);
   }
+  
 
+  // CINEMATIC ORCHESTRAL STRINGS
+  function playBattleStrings(time) {
+    const chords = [
+      [146.83, 174.61, 220.00],
+      [116.54, 146.83, 174.61],
+      [130.81, 164.81, 196.00],
+      [110.00, 146.83, 174.61]
+    ];
+
+    const chord = chords[Math.floor(battleStep / 4) % 4];
+
+    chord.forEach(freq => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+
+      osc.type = "sawtooth";
+      osc.frequency.value = freq;
+
+      filter.type = "lowpass";
+      filter.frequency.value = 750;
+
+      gain.gain.setValueAtTime(0.001, time);
+      gain.gain.linearRampToValueAtTime(0.045, time + 0.35);
+      gain.gain.setValueAtTime(0.045, time + 0.8);
+      gain.gain.linearRampToValueAtTime(0.001, time + 1.4);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(master);
+
+      osc.start(time);
+      osc.stop(time + 1.45);
+    });
+  }
+  
   // Original dark guitar riff
   const riff = [
     82.41, 82.41, 98, 110,
@@ -407,7 +459,9 @@ function startCombatBattleSound() {
     const step = battleStep % riff.length;
 
     guitar(riff[step], now, 0.22);
-
+    if (step % 4 === 0) {
+  playBattleStrings(now);
+  }
     if (step % 4 === 0) {
       bass(now);
       drum(now);
