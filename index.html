@@ -330,8 +330,11 @@ function startCombatLoading() {
     $("percent").textContent = loadingValue + "%";
 
     if (loadingValue >= 100) {
-      clearInterval(loadingTimer);
-    }
+  clearInterval(loadingTimer);
+  setTimeout(() => {
+    showScreen("intro");
+  }, 500);
+  }
   }, 60);
 }
 
