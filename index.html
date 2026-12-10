@@ -458,7 +458,6 @@ function drum(time) {
   snare.start(time + 0.12);
   snare.stop(time + 0.33);
   }
-  
 
   // CINEMATIC ORCHESTRAL STRINGS
   function playBattleStrings(time) {
@@ -495,7 +494,6 @@ function drum(time) {
       osc.stop(time + 1.45);
     });
   }
-  
   // Original dark guitar riff
   const riff = [
     82.41, 82.41, 98, 110,
@@ -529,8 +527,13 @@ function drum(time) {
 
 // Start the soundtrack when the player taps START
 $("startButton").addEventListener("click", () => {
-  startCombatBattleSound();
   showScreen("continueScreen");
+
+  try {
+    startCombatBattleSound();
+  } catch (error) {
+    console.log("Audio could not start:", error);
+  }
 });
   
 
