@@ -135,6 +135,46 @@ h2{color:#f2a32d;margin-bottom:18px}
  .cards{grid-template-columns:1fr}
  .logo{letter-spacing:2px}
 }
+  
+/* COMBAT ARENA FULL LANDSCAPE LOADING SCREEN */
+#loading {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0;
+  background-image: url("combat-arena-loading.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+#loading .soldier,
+#loading .logo,
+#loading .subtitle,
+#loading .tap-note {
+  display: none;
+}
+
+#loading .progress-wrap {
+  position: absolute;
+  bottom: 24px;
+  left: 8%;
+  width: 84%;
+  margin: 0;
+  z-index: 5;
+}
+
+#loading .percent {
+  position: absolute;
+  bottom: 42px;
+  right: 8%;
+  z-index: 5;
+  color: white;
+  }
+  
 </style>
 </head>
 
