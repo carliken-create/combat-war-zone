@@ -180,7 +180,7 @@ h2{color:#f2a32d;margin-bottom:18px}
 <body>
 
 <!-- LOADING -->
-<div id="loading" class="screen active">
+<div id="loading" class="screen">
   <img class="soldier" src="file_00000000d0608210a4439e969b82a184.png" alt="Combat Arena soldier">
   <div class="logo">COMBAT ARENA</div>
   <div class="subtitle">PREPARE FOR BATTLE</div>
@@ -320,16 +320,29 @@ function showScreen(id){
 }
 
 let loadingValue = 0;
-const loadingTimer = setInterval(()=>{
-  loadingValue += 2;
-  $("progress").style.width = loadingValue + "%";
-  $("percent").textContent = loadingValue + "%";
 
-  if(loadingValue >= 100){
-    clearInterval(loadingTimer);
-    // Keep loading screen visible until player taps START
-  }
-},60);
+function startCombatLoading() {
+  const loadingTimer = setInterval(() => {
+    loadingValue += 2;
+
+    $("progress").style.width = loadingValue + "%";
+    $("percent").textContent = loadingValue + "%";
+
+    if (loadingValue >= 100) {
+      clearInterval(loadingTimer);
+    }
+  }, 60);
+}
+
+// STUDIO INTRO SEQUENCE
+setTimeout(() => {
+  showScreen("carlikenSplash");
+}, 2500);
+
+setTimeout(() => {
+  showScreen("loading");
+  startCombatLoading();
+}, 5000);
 
 // COMBAT ARENA - ORIGINAL GUITAR BATTLE THEME
 let battleAudioContext = null;
