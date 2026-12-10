@@ -178,8 +178,20 @@ h2{color:#f2a32d;margin-bottom:18px}
 </head>
 
 <body>
+<!-- MOBIUS STUDIO -->
+<div id="mobiusSplash" class="screen active"
+style="background:#000;padding:0;">
+  <img src="file_000000005c4881f4a8c26c61b013716b.png"
+  style="width:100%;height:100%;object-fit:contain;">
+</div>
 
-<!-- LOADING -->
+<!-- CARLIKEN STUDIO -->
+<div id="carlikenSplash" class="screen"
+style="background:#000;padding:0;">
+  <img src="file_000000009f208210990b2a5016a8b166.png"
+  style="width:100%;height:100%;object-fit:contain;">
+</div>
+<!-- LOADIfNG -->
 <div id="loading" class="screen">
   <img class="soldier" src="file_00000000d0608210a4439e969b82a184.png" alt="Combat Arena soldier">
   <div class="logo">COMBAT ARENA</div>
@@ -330,11 +342,11 @@ function startCombatLoading() {
     $("percent").textContent = loadingValue + "%";
 
     if (loadingValue >= 100) {
-  clearInterval(loadingTimer);
-  setTimeout(() => {
-    showScreen("intro");
-  }, 500);
-  }
+      clearInterval(loadingTimer);
+      $("percent").textContent = "100%";
+      $("progress").style.width = "100%";
+      // Stay on loading screen until player taps to start.
+    }
   }, 60);
 }
 
