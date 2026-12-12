@@ -281,6 +281,37 @@ h2{color:#f2a32d;margin-bottom:18px}
     transform: translateY(130px);
   }
   }
+  /* NETWORK RECONNECT OVERLAY */
+.network-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle, #202020, #000);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.network-overlay h2 {
+  color: #ffc12b;
+  font-size: 23px;
+  letter-spacing: 3px;
+  margin-top: 20px;
+}
+
+.network-overlay p {
+  color: #ddd;
+  font-size: 13px;
+  letter-spacing: 2px;
+  animation: reconnectPulse 1.2s infinite;
+}
+
+@keyframes reconnectPulse {
+  50% { opacity: 0.3; }
+  }
 </style>
 </head>
 
@@ -755,7 +786,37 @@ $("createTeam").addEventListener("click",()=>{
   $("teamName").value="";
 });
 </script>
+<!-- NETWORK RECONNECT SCREEN -->
+<div id="networkOverlay" class="network-overlay" style="display:none;">
+  <div class="ca-loader-emblem">
+    <div class="ca-orbit"></div>
+    <div class="ca-shield">
+      <span class="ca-letter ca-c">C</span>
+      <span class="ca-letter ca-a">A</span>
+    </div>
+  </div>
 
+  <h2>CONNECTION LOST</h2>
+  <p>RECONNECTING TO SERVER...</p>
+</div>
+  <script>
+  const networkOverlay = document.getElementById("networkOverlay");
+
+  function showNetworkLost() {
+    networkOverlay.style.display = "flex";
+  }
+
+  function hideNetworkLost() {
+    networkOverlay.style.display = "none";
+  }
+
+  window.addEventListener("offline", showNetworkLost);
+  window.addEventListener("online", hideNetworkLost);
+
+  if (!navigator.onLine) {
+    showNetworkLost();
+  }
+  </script>
 </body>
 </html>
  
