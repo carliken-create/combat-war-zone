@@ -897,6 +897,51 @@ $("createTeam").addEventListener("click",()=>{
     showNetworkLost();
   }
   </script>
+  
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithRedirect,
+  getRedirectResult
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA14EjLK6T3-WnkGjMG-IXXMd2Qves3W5k",
+  authDomain: "combat-arena-45c92.firebaseapp.com",
+  projectId: "combat-arena-45c92",
+  storageBucket: "combat-arena-45c92.firebasestorage.app",
+  messagingSenderId: "794991546566",
+  appId: "1:794991546566:web:f70f1a2d093729059507c7",
+  measurementId: "G-K6HKLBCP7T"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+
+document.getElementById("googleLoginButton")
+  .addEventListener("click", async () => {
+    try {
+      await signInWithRedirect(auth, googleProvider);
+    } catch (error) {
+      alert("Google login failed: " + error.message);
+    }
+  });
+
+getRedirectResult(auth)
+  .then((result) => {
+    if (result && result.user) {
+      alert("Welcome to Combat Arena, " +
+        (result.user.displayName || "Player") + "!");
+    }
+  })
+  .catch((error) => {
+    alert("Login error: " + error.message);
+  });
+</script>
 </body>
 </html>
  
