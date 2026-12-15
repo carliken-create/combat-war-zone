@@ -854,13 +854,138 @@ $("continueScreen").addEventListener("click",event=>{
   }
 });
 
-function enterArena(){
+const combatResources = [
+  "file_00000000d0608210a4439e969b82a184.png",
+  "combat-arena-soldier-login-trimmed-1.mp4",
+  "file_00000000da8c81f497885ec9c735d096.png",
+  "file_000000005c4881f4a8c26c61b013716b.png",
+  "file_000000009f208210990b2a5016a8b166.png"
+];
+
+async function downloadCombatResources() {
+  showScreen("resourceLoading");
+
+  const bar = $("resourceProgress");
+  const percent = $("resourcePercent");
+  const status = $("resourceStatus");
+
+  const formatBytes = bytes =>
+    bytes < 1024 * 1024
+      ? (bytes / 1024).toFixed(1) + " KB"
+      : (bytes / (1024 * 1024)).toFixed(2) + " MB";
+
+  try {
+    status.textContent = "CONNECTING TO SERVER...";
+
+    const responses = await Promise.all(
+      combatResources.map(file => fetch(file, { cache: "no-store" }))
+    );
+
+    responses.forEach((response, index) => {
+      if (!response.ok) {
+        throw new Error("Could not download " + combatResources[index]);
+      }
+    });
+
+    const sizes = responses.map(response =>
+      Number(response.headers.get("content-length")) || 0
+    );
+
+    const totalKnown = sizes.every(size => size > 0);
+    const totalBytes = sizes.reduce((sum, size) => sum + size, 0);
+    let downloaded = 0;
+
+    const cache = "caches" in window
+      ? await caches.open("combat-arena-resources-v1")
+      : null;
+
+    for (let i = 0; i < responses.length; i++) {
+      const response = responses[i];
+      const reader = response.body?.getReader();
+      const chunks = [];
+      let fileBytes = 0;
+
+      status.textContent =
+        "DOWNLOADING " + (i + 1) + "/" + responses.length +
+        ": " + combatResources[i];
+
+      if (reader) {
+        while (true) {
+          const result = await reader.read();
+          if (result.done) break;
+
+          chunks.push(result.value);
+          fileBytes += result.value.length;
+          downloaded += result.value.length;
+
+          if (totalKnown) {
+            const value = Math.floor(downloaded / totalBytes * 100);
+            bar.style.width = value + "%";
+            percent.textContent = value + "%";
+          } else if (sizes[i] > 0) {
+            const value = Math.floor(fileBytes / sizes[i] * 100);
+            bar.style.width = value + "%";
+            percent.textContent = value + "%";
+          } else {
+            percent.textContent = formatBytes(downloaded);
+          }
+        }
+      } else {
+        const blob = await response.blob();
+        chunks.push(blob);
+        fileBytes = blob.size;
+        downloaded += fileBytes;
+      }
+
+      const blob = new Blob(chunks, {
+        type: response.headers.get("content-type") || "application/octet-stream"
+      });
+
+      if (cache) {
+        try {
+          await cache.put(
+            combatResources[i],
+            new Response(blob, { headers: response.headers })
+          );
+        } catch (cacheError) {
+          console.log("Resource cache unavailable:", cacheError);
+        }
+      }
+    }
+
+    bar.style.width = "100%";
+    percent.textContent = "100%";
+    status.textContent = "RESOURCES READY";
+
+    return true;
+
+  } catch (error) {
+    status.textContent = "DOWNLOAD FAILED — CHECK CONNECTION";
+    console.error("Combat Arena download error:", error);
+    return false;
+  }
+  }
+  
+
+async function enterArena(){
   const name = $("playerName").value.trim() || "SOLDIER";
+
   $("welcomeName").textContent = name.toUpperCase();
   $("profileName").textContent = name.toUpperCase();
-  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+
+  const success = await downloadCombatResources();
+
+  if (!success) {
+    alert("Combat Arena could not download its resources. Please check your connection and try again.");
+    return;
+  }
+
+  document.querySelectorAll(".screen").forEach(s =>
+    s.classList.remove("active")
+  );
+
   $("app").style.display = "block";
-}
+  }
 
 $("loginButton").addEventListener("click",enterArena);
 $("guestButton").addEventListener("click",enterArena);
@@ -988,12 +1113,16 @@ document.getElementById("googleLoginButton")
       alert("Google login failed: " + error.message);
     }
   });
-
+  
 getRedirectResult(auth)
-  .then((result) => {
+  .then(async (result) => {
     if (result && result.user) {
-      alert("Welcome to Combat Arena, " +
-        (result.user.displayName || "Player") + "!");
+      const player = result.user;
+
+      $("playerName").value =
+        player.displayName || "SOLDIER";
+
+      await enterArena();
     }
   })
   .catch((error) => {
