@@ -642,14 +642,21 @@ function startCombatLoading() {
 }
 
 // STUDIO INTRO SEQUENCE
-setTimeout(() => {
-  showScreen("carlikenSplash");
-}, 2500);
+const isGoogleReturn =
+  sessionStorage.getItem("combatGoogleReturning") === "yes";
 
-setTimeout(() => {
-  showScreen("loading");
-  startCombatLoading();
-}, 5000);
+if (isGoogleReturn) {
+  showScreen("resourceLoading");
+} else {
+  setTimeout(() => {
+    showScreen("carlikenSplash");
+  }, 2500);
+
+  setTimeout(() => {
+    showScreen("loading");
+    startCombatLoading();
+  }, 5000);
+  }
 
 // COMBAT ARENA - ORIGINAL GUITAR BATTLE THEME
 let battleAudioContext = null;
@@ -1108,7 +1115,8 @@ const googleProvider = new GoogleAuthProvider();
 document.getElementById("googleLoginButton")
   .addEventListener("click", async () => {
     try {
-      await signInWithRedirect(auth, googleProvider);
+     sessionStorage.setItem("combatGoogleReturning", "yes");
+await signInWithRedirect(auth, googleProvider);
     } catch (error) {
       alert("Google login failed: " + error.message);
     }
@@ -1116,8 +1124,10 @@ document.getElementById("googleLoginButton")
   
 getRedirectResult(auth)
   .then(async (result) => {
-    if (result && result.user) {
-      const player = result.user;
+     if (result && result.user) {
+  sessionStorage.removeItem("combatGoogleReturning");
+
+  const player = result.user;
 
       $("playerName").value =
         player.displayName || "SOLDIER";
