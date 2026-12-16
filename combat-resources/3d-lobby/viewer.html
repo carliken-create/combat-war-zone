@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combat Arena 3D Viewer</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  background:#080b10;
+  color:white;
+  font-family:Arial,sans-serif;
+  overflow:hidden;
+}
+header {
+  position:absolute;
+  top:18px;
+  left:0;
+  width:100%;
+  text-align:center;
+  z-index:2;
+  letter-spacing:3px;
+}
+header h2 { font-size:19px; }
+header p {
+  color:#ffc12b;
+  font-size:10px;
+  margin-top:6px;
+}
+#scene { width:100vw; height:100vh; }
+#status {
+  position:absolute;
+  bottom:20px;
+  left:0;
+  width:100%;
+  text-align:center;
+  color:#ffc12b;
+  font-size:12px;
+  z-index:2;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>COMBAT ARENA</h2>
+  <p>3D SOLDIER LOBBY • PROTOTYPE</p>
+</header>
+
+<div id="scene"></div>
+<div id="status">LOADING 3D RESOURCES...</div>
+
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x080b10);
+
+const camera = new THREE.PerspectiveCamera(
+  55, window.innerWidth/window.innerHeight, 0.1, 100
+);
+camera.position.set(5, 3.5, 7);
+camera.lookAt(0, 1, 0);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.shadowMap.enabled = true;
+document.getElementById('scene').appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x202030,2));
+
+const light = new THREE.DirectionalLight(0xffffff,3);
+light.position.set(4,8,5);
+scene.add(light);
+
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(30,30),
+  new THREE.MeshStandardMaterial({color:0x242a32})
+);
+floor.rotation.x = -Math.PI/2;
+floor.position.y = -0.05;
+scene.add(floor);
+
+const loader = new GLTFLoader();
+
+const base = new URL('./',window.location.href);
+
+loader.load(
+  new URL('./environment/combat_arena_3d_lobby_environment_v1.glb',base).href,
+  (gltf) => {
+    scene.add(gltf.scene);
+    document.getElementById('status').textContent =
+      'HANGAR LOADED';
+  },
+  undefined,
+  (error) => {
+    console.error(error);
+    document.getElementById('status').textContent =
+      'HANGAR FAILED TO LOAD';
+  }
+);
+
+loader.load(
+  new URL('./soldier-models/combat_arena_soldier_v1.glb',base).href,
+  (gltf) => {
+    const soldier = gltf.scene;
+    soldier.scale.setScalar(1);
+    soldier.position.set(0,0,0);
+    scene.add(soldier);
+    document.getElementById('status').textContent =
+      'COMBAT ARENA SOLDIER READY';
+  },
+  undefined,
+  (error) => {
+    console.error(error);
+    document.getElementById('status').textContent =
+      'SOLDIER FAILED TO LOAD';
+  }
+);
+
+function animate(){
+  requestAnimationFrame(animate);
+  renderer.render(scene,camera);
+}
+animate();
+
+window.addEventListener('resize',()=>{
+  camera.aspect=window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight);
+});
+</script>
+</body>
+  </html>
+  
