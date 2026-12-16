@@ -3,8 +3,22 @@
   "game": "Combat Arena",
   "version": "1.0.0",
   "resourceGroups": {
-    "3dLobby": [],
-    "soldiers": [],
+    "3dLobby": [
+      {
+        "id": "lobbyEnvironment",
+        "name": "Combat Arena 3D Hangar",
+        "path": "combat-resources/3d-lobby/environment/combat_arena_3d_lobby_environment_v1.glb",
+        "type": "model/glb"
+      }
+    ],
+    "soldiers": [
+      {
+        "id": "soldierV1",
+        "name": "Combat Arena Soldier V1",
+        "path": "combat-resources/3d-lobby/soldier-models/combat_arena_soldier_v1.glb",
+        "type": "model/glb"
+      }
+    ],
     "weapons": [],
     "maps": [],
     "community": [],
@@ -12,3 +26,4 @@
     "audio": []
   }
 }
+
