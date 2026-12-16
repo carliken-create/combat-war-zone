@@ -1,0 +1,14 @@
+
+{
+  "game": "Combat Arena",
+  "version": "1.0.0",
+  "resourceGroups": {
+    "3dLobby": [],
+    "soldiers": [],
+    "weapons": [],
+    "maps": [],
+    "community": [],
+    "interface": [],
+    "audio": []
+  }
+}
