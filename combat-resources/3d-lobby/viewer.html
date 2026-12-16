@@ -3,36 +3,35 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Combat Arena 3D Viewer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combat Arena 3D</title>
+
 <style>
-* { box-sizing:border-box; margin:0; padding:0; }
-body {
+*{box-sizing:border-box;margin:0;padding:0}
+body{
   background:#080b10;
   color:white;
   font-family:Arial,sans-serif;
   overflow:hidden;
 }
-header {
+header{
   position:absolute;
   top:18px;
-  left:0;
   width:100%;
   text-align:center;
   z-index:2;
   letter-spacing:3px;
 }
-header h2 { font-size:19px; }
-header p {
+header h2{font-size:19px}
+header p{
   color:#ffc12b;
   font-size:10px;
   margin-top:6px;
 }
-#scene { width:100vw; height:100vh; }
-#status {
+#scene{width:100vw;height:100vh}
+#status{
   position:absolute;
   bottom:20px;
-  left:0;
   width:100%;
   text-align:center;
   color:#ffc12b;
@@ -40,39 +39,46 @@ header p {
   z-index:2;
 }
 </style>
-</head>
-<body>
 
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+
+<body>
 <header>
   <h2>COMBAT ARENA</h2>
   <p>3D SOLDIER LOBBY • PROTOTYPE</p>
 </header>
 
 <div id="scene"></div>
-<div id="status">LOADING 3D RESOURCES...</div>
+<div id="status">STARTING 3D ENGINE...</div>
 
 <script type="module">
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from
+import * as THREE from 'three';
+import {GLTFLoader} from
 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 
+const status = document.getElementById('status');
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x080b10);
 
 const camera = new THREE.PerspectiveCamera(
-  55, window.innerWidth/window.innerHeight, 0.1, 100
+  55, innerWidth/innerHeight, 0.1, 1000
 );
-camera.position.set(5, 3.5, 7);
-camera.lookAt(0, 1, 0);
+camera.position.set(5,3.5,7);
+camera.lookAt(0,1,0);
 
 const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(window.innerWidth,window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-renderer.shadowMap.enabled = true;
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 document.getElementById('scene').appendChild(renderer.domElement);
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x202030,2));
+scene.add(new THREE.HemisphereLight(0xffffff,0x303040,2));
 
 const light = new THREE.DirectionalLight(0xffffff,3);
 light.position.set(4,8,5);
@@ -82,44 +88,46 @@ const floor = new THREE.Mesh(
   new THREE.PlaneGeometry(30,30),
   new THREE.MeshStandardMaterial({color:0x242a32})
 );
-floor.rotation.x = -Math.PI/2;
-floor.position.y = -0.05;
+floor.rotation.x=-Math.PI/2;
 scene.add(floor);
 
 const loader = new GLTFLoader();
+const root = new URL('./',window.location.href);
 
-const base = new URL('./',window.location.href);
+let loaded = 0;
+
+function resourceReady(name){
+  loaded++;
+  status.textContent =
+    name + ' LOADED • ' + loaded + '/2 RESOURCES READY';
+  if(loaded===2){
+    status.textContent='COMBAT ARENA 3D LOBBY READY';
+  }
+}
 
 loader.load(
-  new URL('./environment/combat_arena_3d_lobby_environment_v1.glb',base).href,
-  (gltf) => {
+  new URL('environment/combat_arena_3d_lobby_environment_v1.glb',root).href,
+  gltf=>{
     scene.add(gltf.scene);
-    document.getElementById('status').textContent =
-      'HANGAR LOADED';
+    resourceReady('HANGAR');
   },
   undefined,
-  (error) => {
+  error=>{
     console.error(error);
-    document.getElementById('status').textContent =
-      'HANGAR FAILED TO LOAD';
+    status.textContent='HANGAR FAILED TO LOAD';
   }
 );
 
 loader.load(
-  new URL('./soldier-models/combat_arena_soldier_v1.glb',base).href,
-  (gltf) => {
-    const soldier = gltf.scene;
-    soldier.scale.setScalar(1);
-    soldier.position.set(0,0,0);
-    scene.add(soldier);
-    document.getElementById('status').textContent =
-      'COMBAT ARENA SOLDIER READY';
+  new URL('soldier-models/combat_arena_soldier_v1.glb',root).href,
+  gltf=>{
+    scene.add(gltf.scene);
+    resourceReady('SOLDIER');
   },
   undefined,
-  (error) => {
+  error=>{
     console.error(error);
-    document.getElementById('status').textContent =
-      'SOLDIER FAILED TO LOAD';
+    status.textContent='SOLDIER FAILED TO LOAD';
   }
 );
 
@@ -130,11 +138,10 @@ function animate(){
 animate();
 
 window.addEventListener('resize',()=>{
-  camera.aspect=window.innerWidth/window.innerHeight;
+  camera.aspect=innerWidth/innerHeight;
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth,window.innerHeight);
+  renderer.setSize(innerWidth,innerHeight);
 });
 </script>
 </body>
-  </html>
-  
+</html>
