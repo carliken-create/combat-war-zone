@@ -1122,7 +1122,6 @@ async function enterArena(){
   $("app").style.display = "block";
   }
 
-$("loginButton").addEventListener("click",enterArena);
 $("guestButton").addEventListener("click",enterArena);
 
 $("logoutButton").addEventListener("click",()=>{
@@ -1140,8 +1139,9 @@ document.querySelectorAll(".nav button").forEach(button=>{
     $(button.dataset.section).classList.add("active");
   });
 });
-
+  
 let selectedAvatar = 0;
+
 const starterAvatarImages = [
   "combat-resources/soldiers/starter-bots/mark-iv.png",
   "combat-resources/soldiers/starter-bots/james-314.png",
@@ -1151,27 +1151,28 @@ const starterAvatarImages = [
 
 $("profilePic").style.backgroundImage =
   `url("${starterAvatarImages[0]}")`;
-function chooseAvatar(position,element){
+
+function chooseAvatar(position, element) {
+  if (!starterAvatarImages[position]) return;
+
   selectedAvatar = position;
-  document.querySelectorAll(".avatar").forEach(a=>a.classList.remove("chosen"));
+
+  document.querySelectorAll(".avatar").forEach(a =>
+    a.classList.remove("chosen")
+  );
+
   element.classList.add("chosen");
 
-const avatarImages = [
-  "combat-resources/soldiers/starter-bots/mark-iv.png",
-  "combat-resources/soldiers/starter-bots/james-314.png",
-  "combat-resources/soldiers/starter-bots/eden-v.png",
-  "combat-resources/soldiers/starter-bots/shadow.png"
-];
+  $("profilePic").style.backgroundImage =
+    `url("${starterAvatarImages[position]}")`;
+}
 
-$("profilePic").style.backgroundImage =
-  `url("${avatarImages[position]}")`;
-
-document.querySelectorAll(".avatar").forEach(button=>{
-  button.addEventListener("click",()=>{
-    chooseAvatar(Number(button.dataset.avatar),button);
+document.querySelectorAll(".avatar").forEach(button => {
+  button.addEventListener("click", () => {
+    chooseAvatar(Number(button.dataset.avatar), button);
   });
 });
-
+  
 $("saveProfile").addEventListener("click",()=>{
   const uid = $("codmUID").value.trim();
   const name = $("codmName").value.trim();
@@ -1237,7 +1238,7 @@ import {
   getRedirectResult
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
-const firebaseConfig no = {
+const firebaseConfig = {
   apiKey: "AIzaSyA14EjLK6T3-WnkGjMG-IXXMd2Qves3W5k",
   authDomain: "combat-arena-45c92.firebaseapp.com",
   projectId: "combat-arena-45c92",
