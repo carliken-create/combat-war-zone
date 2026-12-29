@@ -960,20 +960,16 @@ window.addEventListener("online", showReconnectOverlay);
       
 // STUDIO INTRO SEQUENCE
 const isGoogleReturn =
-  sessionStorage.getItem("combatGoogleReturning") === "yes";
+  sessionStorage.removeItem("combatGoogleReturning");
 
-if (isGoogleReturn) {
-  showScreen("resourceLoading");
-} else {
-  setTimeout(() => {
-    showScreen("carlikenSplash");
-  }, 2500);
+setTimeout(() => {
+  showScreen("carlikenSplash");
+}, 2500);
 
-  setTimeout(() => {
-    showScreen("loading");
-    startCombatLoading();
-  }, 5000);
-  }
+setTimeout(() => {
+  showScreen("loading");
+  startCombatLoading();
+}, 5000);
 
 // COMBAT ARENA - ORIGINAL GUITAR BATTLE THEME
 let battleAudioContext = null;
