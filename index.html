@@ -932,7 +932,6 @@ async function startCombatLoading() {
 
       const blob = await downloadFirstResource(url);
 
-      firstLoadingBytes += blob.size;
 
       if (cache) {
         await cache.put(url, new Response(blob));
