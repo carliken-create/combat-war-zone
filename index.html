@@ -114,21 +114,52 @@ h2{color:#f2a32d;margin-bottom:18px}
 .game-card h3{color:#f2a32d;margin-bottom:9px}
 .game-card p,.info-card p{font-size:13px;color:#b0bac5}
 .avatar-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:10px;margin:15px 0
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:15px 0;
 }
+
 .avatar{
-  height:105px;border:2px solid #424c59;
-  border-radius:7px;background-color:#202936;
-  background-image:url("combat_arena_soldier_avatars.png");
-  background-size:300% 200%;background-repeat:no-repeat
+  height:190px;
+  border:2px solid #424c59;
+  border-radius:8px;
+  background:#202936;
+  overflow:hidden;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
 }
-.avatar.chosen{border-color:#f2a32d;box-shadow:0 0 12px #f2a32d}
+
+.avatar img{
+  width:100%;
+  height:155px;
+  object-fit:contain;
+  display:block;
+}
+
+.avatar span{
+  color:#f2a32d;
+  font-size:12px;
+  font-weight:bold;
+  padding:7px;
+}
+
+.avatar.chosen{
+  border-color:#f2a32d;
+  box-shadow:0 0 12px #f2a32d;
+}
+
 .profile-pic{
-  width:100px;height:100px;border-radius:50%;
-  border:3px solid #f2a32d;margin:12px auto;
-  background-image:url("combat_arena_soldier_avatars.png");
-  background-size:300% 200%;background-position:0 0
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  border:3px solid #f2a32d;
+  margin:12px auto;
+  background-size:cover;
+  background-position:center;
 }
 .notice{color:#aab4c0;font-size:12px;margin-top:15px;line-height:1.5}
 @media(max-width:360px){
@@ -646,14 +677,27 @@ style="background:#000;padding:0;">
         <div class="profile-pic" id="profilePic"></div>
         <h3 id="profileName">SOLDIER</h3>
         <p class="notice">Choose your soldier avatar below.</p>
-        <div class="avatar-grid" id="avatarGrid">
-          <button class="avatar chosen" data-avatar="0" style="background-position:0% 0%"></button>
-          <button class="avatar" data-avatar="1" style="background-position:50% 0%"></button>
-          <button class="avatar" data-avatar="2" style="background-position:100% 0%"></button>
-          <button class="avatar" data-avatar="3" style="background-position:0% 100%"></button>
-          <button class="avatar" data-avatar="4" style="background-position:50% 100%"></button>
-          <button class="avatar" data-avatar="5" style="background-position:100% 100%"></button>
-        </div>
+<div class="avatar-grid" id="avatarGrid">
+  <button class="avatar chosen" data-avatar="0">
+    <img src="combat-resources/soldiers/starter-bots/mark-iv.png" alt="MARK IV">
+    <span>MARK IV</span>
+  </button>
+
+  <button class="avatar" data-avatar="1">
+    <img src="combat-resources/soldiers/starter-bots/james-314.png" alt="JAMES 314">
+    <span>JAMES 314</span>
+  </button>
+
+  <button class="avatar" data-avatar="2">
+    <img src="combat-resources/soldiers/starter-bots/eden-v.png" alt="EDEN V">
+    <span>EDEN V</span>
+  </button>
+
+  <button class="avatar" data-avatar="3">
+    <img src="combat-resources/soldiers/starter-bots/shadow.png" alt="SHADOW">
+    <span>SHADOW</span>
+  </button>
+</div>
         <input class="field" id="codmName" placeholder="CODM Player Name">
         <input class="field" id="codmUID" placeholder="CODM UID">
         <select class="field" id="codmRegion">
@@ -1098,18 +1142,29 @@ document.querySelectorAll(".nav button").forEach(button=>{
 });
 
 let selectedAvatar = 0;
+const starterAvatarImages = [
+  "combat-resources/soldiers/starter-bots/mark-iv.png",
+  "combat-resources/soldiers/starter-bots/james-314.png",
+  "combat-resources/soldiers/starter-bots/eden-v.png",
+  "combat-resources/soldiers/starter-bots/shadow.png"
+];
 
+$("profilePic").style.backgroundImage =
+  `url("${starterAvatarImages[0]}")`;
 function chooseAvatar(position,element){
   selectedAvatar = position;
   document.querySelectorAll(".avatar").forEach(a=>a.classList.remove("chosen"));
   element.classList.add("chosen");
 
-  const positions = [
-    "0% 0%","50% 0%","100% 0%",
-    "0% 100%","50% 100%","100% 100%"
-  ];
-  $("profilePic").style.backgroundPosition = positions[position];
-}
+const avatarImages = [
+  "combat-resources/soldiers/starter-bots/mark-iv.png",
+  "combat-resources/soldiers/starter-bots/james-314.png",
+  "combat-resources/soldiers/starter-bots/eden-v.png",
+  "combat-resources/soldiers/starter-bots/shadow.png"
+];
+
+$("profilePic").style.backgroundImage =
+  `url("${avatarImages[position]}")`;
 
 document.querySelectorAll(".avatar").forEach(button=>{
   button.addEventListener("click",()=>{
