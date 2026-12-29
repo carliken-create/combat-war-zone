@@ -750,25 +750,215 @@ function showScreen(id){
   $(id).classList.add("active");
 }
 
-let loadingValue = 0;
+const firstLoadResources = [
+  "combat-arena-loading.png",
+  "combat-arena-soldier-login-trimmed-1.mp4",
+  "combat-arena-theme-new.mp3",
+  "combat_arena_soldier_avatars.png",
+  "combat_arena_soldier_v1.glb"
+];
 
-function startCombatLoading() {
-  const loadingTimer = setInterval(() => {
-    loadingValue += 2;
+let firstLoadStarted = false;
 
-    $("progress").style.width = loadingValue + "%";
-    $("percent").textContent = loadingValue + "%";
+function showReconnectOverlay() {
+  let overlay = document.getElementById("caReconnectOverlay");
 
-    if (loadingValue >= 100) {
-      clearInterval(loadingTimer);
-      $("percent").textContent = "100%";
-      $("progress").style.width = "100%";
-      $("startButton").style.display = "block";
-      // Stay on loading screen until player taps to start.
-    }
-  }, 60);
+  if (!overlay) {
+    overlay = document.createElement("div");
+    overlay.id = "caReconnectOverlay";
+
+    overlay.innerHTML = `
+      <div class="ca-reconnect-spinner"></div>
+      <h2>CONNECTION LOST</h2>
+      <p>RECONNECTING TO COMBAT ARENA SERVER...</p>
+    `;
+
+    overlay.style.cssText = `
+      position:fixed; inset:0; z-index:99999;
+      background:rgba(0,0,0,.88);
+      display:none; flex-direction:column;
+      align-items:center; justify-content:center;
+      color:white; text-align:center;
+      font-family:Arial,sans-serif;
+    `;
+
+    const style = document.createElement("style");
+    style.textContent = `
+      .ca-reconnect-spinner {
+        width:65px;height:65px;
+        border:5px solid #444;
+        border-top-color:#ffc400;
+        border-radius:50%;
+        animation:caSpin .8s linear infinite;
+        margin-bottom:25px;
+      }
+      @keyframes caSpin {
+        to { transform:rotate(360deg); }
+      }
+    `;
+
+    document.head.appendChild(style);
+    document.body.appendChild(overlay);
+  }
+
+  overlay.style.display = navigator.onLine ? "none" : "flex";
 }
 
+async function waitForConnection() {
+  while (!navigator.onLine) {
+    showReconnectOverlay();
+
+    await new Promise(resolve => {
+      window.addEventListener("online", resolve, { once:true });
+    });
+  }
+
+  showReconnectOverlay();
+}
+
+async function downloadFirstResource(url) {
+  let chunks = [];
+  let downloaded = 0;
+
+  while (true) {
+    await waitForConnection();
+
+    let response;
+
+    try {
+      response = await fetch(url, {
+        cache:"no-store",
+        headers: downloaded ? {
+          Range:`bytes=${downloaded}-`
+        } : {}
+      });
+    } catch (error) {
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      continue;
+    }
+
+    if (!response.ok) {
+      throw new Error("Cannot load " + url);
+    }
+
+    if (downloaded && response.status !== 206) {
+      chunks = [];
+      downloaded = 0;
+    }
+
+    const reader = response.body.getReader();
+
+    try {
+      while (true) {
+        await waitForConnection();
+
+        const result = await reader.read();
+
+        if (result.done) break;
+
+        chunks.push(result.value);
+downloaded += result.value.length;
+firstLoadingBytes += result.value.length;
+
+updateFirstLoadingProgress();
+      }
+
+      return new Blob(chunks, {
+        type:response.headers.get("content-type") ||
+          "application/octet-stream"
+      });
+
+    } catch (error) {
+      try { await reader.cancel(); } catch (_) {}
+
+      if (!navigator.onLine) {
+        showReconnectOverlay();
+      }
+
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+  }
+}
+
+let firstLoadingBytes = 0;
+let firstLoadingTotal = 0;
+
+function updateFirstLoadingProgress() {
+  if (!firstLoadingTotal) return;
+
+  loadingValue = Math.min(
+    99,
+    Math.floor(firstLoadingBytes / firstLoadingTotal * 100)
+  );
+
+  $("progress").style.width = loadingValue + "%";
+  $("percent").textContent = loadingValue + "%";
+}
+
+async function startCombatLoading() {
+  if (firstLoadStarted) return;
+  firstLoadStarted = true;
+
+  const button = $("startButton");
+  button.style.display = "none";
+
+  const cache = "caches" in window
+    ? await caches.open("combat-arena-first-load-v1")
+    : null;
+
+  try {
+    firstLoadingBytes = 0;
+    firstLoadingTotal = 0;
+
+    const sizes = [];
+
+    for (const url of firstLoadResources) {
+      await waitForConnection();
+
+      const head = await fetch(url, {
+        method:"HEAD",
+        cache:"no-store"
+      });
+
+      if (!head.ok) throw new Error("Missing file: " + url);
+
+      sizes.push(Number(head.headers.get("content-length")) || 0);
+    }
+
+    firstLoadingTotal = sizes.reduce((a,b) => a+b, 0);
+
+    for (let i = 0; i < firstLoadResources.length; i++) {
+      const url = firstLoadResources[i];
+
+      const blob = await downloadFirstResource(url);
+
+      firstLoadingBytes += blob.size;
+
+      if (cache) {
+        await cache.put(url, new Response(blob));
+      }
+
+      updateFirstLoadingProgress();
+    }
+
+    loadingValue = 100;
+    $("progress").style.width = "100%";
+    $("percent").textContent = "100%";
+
+    showReconnectOverlay();
+    button.style.display = "block";
+
+  } catch (error) {
+    console.error("First loading failed:", error);
+    firstLoadStarted = false;
+    $("percent").textContent = "DOWNLOAD FAILED";
+    button.style.display = "none";
+  }
+}
+
+window.addEventListener("offline", showReconnectOverlay);
+window.addEventListener("online", showReconnectOverlay);
+      
 // STUDIO INTRO SEQUENCE
 const isGoogleReturn =
   sessionStorage.getItem("combatGoogleReturning") === "yes";
