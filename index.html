@@ -1103,7 +1103,7 @@ async function downloadCombatResources() {
   
 
 async function enterArena(){
-  const name = $("playerName").value.trim() || "SOLDIER";
+  const name = $("playerName")?.value?.trim() || "SOLDIER";
 
   $("welcomeName").textContent = name.toUpperCase();
   $("profileName").textContent = name.toUpperCase();
